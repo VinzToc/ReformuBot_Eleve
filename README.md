@@ -1,0 +1,33 @@
+# ReformuBot — première ébauche (v0.1)
+
+Deux dépôts GitHub Pages sur le compte VinzToc :
+
+| Dossier | Dépôt / URL | Rôle |
+|---|---|---|
+| `ReformuBot_Prof/` | https://vinztoc.github.io/ReformuBot_Prof/ | Préparer les fiches consignes, les tester, les partager (QR / lien / .json), lire les retours élèves |
+| `ReformuBot_Eleve/` | https://vinztoc.github.io/ReformuBot_Eleve/ | Le chatbot élève : reformule la consigne par niveaux, à l'écrit, à l'oral et en image |
+
+Si l'URL de l'appli élève change, modifier `URL_ELEVE` en haut du script de `index.html` (dépôt ReformuBot_Prof).
+
+## Fichiers
+- `reformubot-core.js` (identique dans les deux) : moteur du chatbot, voix, dictée, compression des images, encodage du lien.
+- `eps-core.js` v2.7 (copie du portail), `eleve-core.js` v1.1 (appli élève), `footer.js`, `qrcode.js` (appli prof).
+- Identifiant d'application : `reformubot` (feuille « reformubot » du classeur MesAppsEPS).
+
+## Lignes à ajouter
+`apps.json` de MesAppsEPS_Prof :
+```json
+{"id":"reformubot","nom":"ReformuBot Prof","desc":"Préparer des reformulations de vos consignes (texte simple, étapes, exemple, image) pour le chatbot élève ReformuBot, et voir ce que les élèves n'ont pas compris","url":"https://vinztoc.github.io/ReformuBot_Prof/","icon":"icons/icon-192-ReformuBot-Prof.png","emoji":"💬","couleur":"#2f9bff,#ff8a1f","categorie":"Outils","auteur":"Vincent TOCQUIN"},
+```
+`apps.json` de MesAppsEPS_Eleve :
+```json
+{"id":"reformubot","nom":"ReformuBot","desc":"Tu n'as pas compris la consigne ? Le chatbot te la redit autrement, à l'oral et en image","url":"https://vinztoc.github.io/ReformuBot_Eleve/","icon":"icons/icon-192-ReformuBot.png","emoji":"💬","couleur":"#c8ff2e,#ff7a14","categorie":"Outils"},
+```
+(copier `icons/icon-192.png` de chaque dépôt dans le dossier `icons/` du portail sous ces noms)
+
+## Données enregistrées (élève identifié uniquement)
+Une ligne par demande : `Date, Heure, Consigne, Passage, Niveau (0-4), Aide, Compris (oui/non/?), Question` (question écrite ou dictée, 200 caractères max).
+L'élève exporte son .xlsx → le prof l'importe dans ReformuBot Prof (onglet Retours) ou dans le portail : rattachement Nom + Prénom + Classe.
+
+## Mise en ligne
+Dans chacun des deux dépôts : Settings → Pages → « Deploy from a branch », branche `main`, dossier `/ (root)`.
